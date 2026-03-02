@@ -9,8 +9,8 @@ interface RegionSelectorProps {
 
 export const RegionSelector: React.FC<RegionSelectorProps> = ({ selectedGenId, onSelect }) => {
   return (
-    <header className="mb-10 text-center max-w-2xl mx-auto">
-      <h2 className="text-3xl font-black mb-4 tracking-tight">Tu álbum de Pokémon</h2>
+    <header className="mb-6 sm:mb-10 text-center max-w-2xl mx-auto px-4 sm:px-0">
+      <h2 className="text-2xl sm:text-3xl font-black mb-4 tracking-tight">Tu álbum de Pokémon</h2>
       <div className="relative inline-block w-full max-w-xs">
         <select 
           aria-label="Seleccionar región"

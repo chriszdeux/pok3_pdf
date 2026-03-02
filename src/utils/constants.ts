@@ -1,4 +1,13 @@
-export const GENERATIONS = [
+export interface Generation {
+  id: number;
+  name: string;
+  region: string;
+  start: number;
+  end: number;
+  year: string;
+}
+
+export const GENERATIONS: Generation[] = [
   {
     id: 1,
     name: "Gen 1: Kanto",

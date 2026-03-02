@@ -9,7 +9,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ navbar, children }) => {
   return (
     <div className="min-h-screen bg-slate-100 text-slate-900 font-sans selection:bg-indigo-100">
       {navbar}
-      <main className="max-w-7xl mx-auto px-4 py-8">
+      <main className="max-w-7xl mx-auto px-2 sm:px-4 py-4 sm:py-8">
         {children}
       </main>
     </div>

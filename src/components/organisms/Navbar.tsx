@@ -15,12 +15,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onDownload, isDownloading, isDis
     <nav className="sticky top-0 z-50 bg-white shadow-sm border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16 items-center">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-indigo-600 rounded-[8px] flex items-center justify-center shadow-md">
-              <Dog className="text-white" size={24} />
+          <div className="flex items-center gap-2 sm:gap-3">
+            <div className="w-8 h-8 sm:w-10 sm:h-10 bg-indigo-600 rounded-[8px] flex items-center justify-center shadow-md">
+              <Dog className="text-white w-5 h-5 sm:w-6 sm:h-6" />
             </div>
             <div className="flex flex-col">
-              <span className="text-xl font-black tracking-tight leading-none text-slate-900">POK3 PDF</span>
+              <span className="text-lg sm:text-xl font-black tracking-tight leading-none text-slate-900">POK3 PDF</span>
             </div>
           </div>
           
@@ -28,18 +28,19 @@ export const Navbar: React.FC<NavbarProps> = ({ onDownload, isDownloading, isDis
             onClick={onDownload} 
             disabled={isDisabled || isDownloading || cooldownRemaining > 0}
             isLoading={isDownloading}
+            className="px-3 sm:px-5 py-2 sm:py-2.5 text-[10px] sm:text-xs"
           >
             {isDownloading ? (
               <>
                 <Spinner size={16} />
-                <span>Generando...</span>
+                <span className="hidden sm:inline">Generando...</span>
               </>
             ) : cooldownRemaining > 0 ? (
-              <span>Espera {cooldownRemaining}s</span>
+              <span><span className="hidden sm:inline">Espera </span>{cooldownRemaining}s</span>
             ) : (
               <>
                 <Download size={16} />
-                <span>Descargar PDF</span>
+                <span className="hidden sm:inline">Descargar PDF</span>
               </>
             )}
           </Button>

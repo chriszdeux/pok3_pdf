@@ -66,9 +66,13 @@ export const usePdfExport = ({ printRef, regionName }: UsePdfExportProps) => {
         pdf.addImage(imgData, 'JPEG', 0, 0, pdfWidth, pdfHeight);
       }
 
-      pdf.save(`POK3_PDF_${regionName}.pdf`);
+      pdf.save(`POK3_PDF_TCG_${regionName}.pdf`);
       localStorage.setItem('lastPdfExportTime', Date.now().toString());
       setCooldownRemaining(PDF_COOLDOWN_SECONDS);
+
+      // Track metric
+      fetch('/api/metrics', { method: 'POST' }).catch(() => {});
+      
     } catch (err) {
       console.error('Failed to export PDF:', err);
       alert('Failed to generate PDF. Please try again.');

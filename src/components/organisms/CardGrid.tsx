@@ -8,7 +8,10 @@ interface CardGridProps {
   generation: Generation;
 }
 
-export const CardGrid: React.FC<CardGridProps> = ({ pages, generation }) => {
+export const CardGrid: React.FC<CardGridProps> = ({ 
+  pages, 
+  generation
+}) => {
   return (
     <div className="w-full relative">
       <div className="text-center md:hidden mb-4 text-[10px] font-bold text-slate-400 flex items-center justify-center gap-2">
@@ -25,7 +28,9 @@ export const CardGrid: React.FC<CardGridProps> = ({ pages, generation }) => {
           >
             <div className="grid grid-cols-3 grid-rows-3 gap-4 h-full">
               {pagePokemon.map((p) => (
-                <PokemonCard key={p.id} pokemon={p} generation={generation} />
+                <div key={p.id} className="relative group h-full">
+                  <PokemonCard pokemon={p} generation={generation} />
+                </div>
               ))}
             </div>
           </div>
